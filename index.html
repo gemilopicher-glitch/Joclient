@@ -5,132 +5,198 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090711">
-<title>Shadow Client — Играй по-своему</title>
+<title>Shadow Client — Enter the Shadow</title>
 <style>
+:root{--bg:#090711;--panel:#13101f;--purple:#9b4dff;--pink:#d34cff;--red:#ff244f;--text:#f7f1ff;--muted:#aaa0bb}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:#090711;color:#f5f1ff;font-family:Arial,sans-serif}
-header{position:sticky;top:0;z-index:10;background:#0d0a18ee;backdrop-filter:blur(14px);border-bottom:1px solid #34204e;padding:16px 6%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:23px;font-weight:900;letter-spacing:2px;color:#c69aff}
-.logo span{color:#ff405e}
-nav{display:flex;gap:22px;flex-wrap:wrap}
-a{color:#c9bddc;text-decoration:none}
-a:hover{color:#d39cff}
-.hero{min-height:570px;padding:110px 7%;text-align:center;background:radial-gradient(ellipse at 50% 35%,#48207866,transparent 55%)}
-.eye{font-size:65px;color:#ff3157;text-shadow:0 0 15px #ff3157,0 0 40px #a000ff}
-h1{font-size:clamp(38px,8vw,76px);margin:18px 0;background:linear-gradient(90deg,#fff,#c28aff,#ff4266);background-clip:text;color:transparent}
-.hero p{color:#b9adc9;font-size:19px;max-width:650px;margin:20px auto;line-height:1.6}
-.btn{display:inline-block;background:linear-gradient(110deg,#8b39e8,#d52c77);color:white;padding:15px 25px;border-radius:10px;font-weight:bold;margin:10px;box-shadow:0 0 25px #9d38c655}
-section{padding:75px 7%;border-top:1px solid #241832}
-h2{text-align:center;font-size:34px;margin:0 0 35px}
-.sub{text-align:center;color:#a99bb9;margin-top:-22px;margin-bottom:35px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;max-width:1100px;margin:auto}
-.card{background:linear-gradient(145deg,#191226,#100c19);border:1px solid #392451;border-radius:16px;padding:25px;box-shadow:0 8px 30px #0005}
-.card h3{color:#d5a5ff;margin-top:0}
-.card p{color:#b7a9c8;line-height:1.6}
-.price{font-size:32px;font-weight:bold;color:#fff;margin:15px 0}
-.old{text-decoration:line-through;color:#887b96;font-size:16px}
-.tag{color:#ff7191;font-size:13px}
-footer{text-align:center;padding:35px;color:#82768f;border-top:1px solid #34204e}
-button{border:0;cursor:pointer}
-@media(max-width:650px){header{align-items:flex-start;gap:12px;flex-direction:column}nav{gap:13px;font-size:14px}.hero{padding-top:80px}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,#59209b30,transparent 55%);z-index:-1}
+header{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;background:#090711eF;position:sticky;top:0;z-index:10;backdrop-filter:blur(15px)}
+.logo{font-size:22px;font-weight:900;letter-spacing:2px}.logo span{color:var(--purple)}
+nav{display:flex;gap:22px;align-items:center}
+a{color:inherit;text-decoration:none}
+nav a{font-size:13px;color:#c7bdd6}nav a:hover{color:#c28aff}
+select,button,input{font:inherit}
+select{background:#171222;color:white;border:1px solid #46305e;border-radius:9px;padding:9px}
+button{cursor:pointer;border:0;border-radius:9px;padding:12px 19px;font-weight:bold;transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.15)}
+.primary{background:linear-gradient(100deg,#873cff,#c04cff);color:white;box-shadow:0 0 25px #9b4dff45}
+.secondary{background:#21172f;border:1px solid #69429a;color:white}
+.hero{min-height:590px;display:flex;align-items:center;justify-content:center;text-align:center;padding:80px 20px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:#922eff20;filter:blur(90px)}
+.hero-content{position:relative;max-width:780px}
+.eye{font-size:65px;color:var(--red);text-shadow:0 0 12px #ff244f,0 0 40px #ff244f;animation:pulse 2s infinite}
+@keyframes pulse{50%{text-shadow:0 0 25px #ff244f,0 0 75px #ff244f}}
+h1{font-size:clamp(43px,8vw,82px);margin:18px 0;letter-spacing:-3px}
+h1 span{color:#b66aff}
+.hero p{color:var(--muted);font-size:17px;line-height:1.7}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+.tag{color:#c99aff;border:1px solid #663a91;background:#21132e;padding:8px 13px;border-radius:30px;font-size:12px}
+section{padding:80px 7%;scroll-margin-top:80px}
+.section-title{text-align:center;font-size:35px;margin:0 0 12px}
+.section-desc{text-align:center;color:var(--muted);margin:0 auto 38px;max-width:600px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:linear-gradient(145deg,#191326,#100d18);border:1px solid #ffffff13;border-radius:16px;padding:24px;transition:.25s}
+.card:hover{border-color:#9b4dff80;transform:translateY(-5px);box-shadow:0 10px 40px #8e35ff16}
+.card .symbol{font-size:30px;margin-bottom:15px}
+.card h3{margin:8px 0}.card p{color:var(--muted);line-height:1.6;font-size:14px}
+.price{font-size:30px;font-weight:900;margin:18px 0}.price small{font-size:13px;color:var(--muted);font-weight:normal}
+.old{font-size:14px;color:#81758e;text-decoration:line-through;margin-left:7px}
+.product{display:flex;flex-direction:column;min-height:210px}
+.product button{margin-top:auto}
+input{width:100%;padding:14px;background:#0d0a15;border:1px solid #49315f;border-radius:9px;color:white;margin:8px 0 14px;outline:none}
+input:focus{border-color:var(--purple)}
+.form-card{max-width:440px;margin:auto}
+.notice{color:#b9a9cb;font-size:12px;line-height:1.6;margin-top:15px}
+.promo-result{color:#c99aff;min-height:22px;font-size:14px}
+.feature-label{color:#c99aff;font-size:11px;letter-spacing:2px}
+footer{padding:35px 7%;border-top:1px solid #ffffff15;color:var(--muted);text-align:center;font-size:13px}
+footer a{color:#c99aff}
+.cart-count{color:#d1a2ff}
+.mobile-menu{display:none}
+@media(max-width:760px){header{padding:0 4%;height:68px}nav{gap:10px}nav a{display:none}.mobile-menu{display:block}section{padding:65px 5%}.hero{min-height:520px}h1{letter-spacing:-2px}}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">SHADOW <span>CLIENT</span></div>
-<nav>
-<a href="#home">Главная</a>
-<a href="#features">Возможности</a>
-<a href="#store">Магазин</a>
-<a href="#download">Скачать</a>
-<a href="#support">Поддержка</a>
-</nav>
+ <a class="logo" href="#home">SHADOW<span>CLIENT</span></a>
+ <nav>
+  <a href="#features" data-i="features">Возможности</a>
+  <a href="#store" data-i="store">Магазин</a>
+  <a href="#pricing" data-i="pricing">Тарифы</a>
+  <a href="#account" data-i="account">Аккаунт</a>
+  <a href="#download" data-i="download">Скачать</a>
+  <select id="language" aria-label="Language">
+   <option value="ru">RU</option><option value="uk">UK</option>
+   <option value="en">EN</option><option value="es">ES</option><option value="de">DE</option>
+  </select>
+ </nav>
 </header>
 
 <main>
-<div class="hero" id="home">
-<div class="eye">◉</div>
-<h1>SHADOW CLIENT</h1>
-<p>Твоя игра. Твои правила. Современный игровой клиент с уникальным стилем, настройками и косметическими предметами.</p>
-<a class="btn" href="#features">Исследовать</a>
-<a class="btn" href="#store">Shadow Store</a>
-</div>
+<section class="hero" id="home">
+ <div class="hero-content">
+  <div class="tag">✦ NEXT GENERATION CLIENT</div>
+  <div class="eye">◉</div>
+  <div class="feature-label">WELCOME TO THE DARK SIDE</div>
+  <h1>ENTER THE <span>SHADOW</span></h1>
+  <p data-i="heroText">Новый уровень игрового комфорта. Стиль, производительность и уникальная атмосфера в одном клиенте.</p>
+  <div class="actions">
+   <a href="#download"><button class="primary" data-i="downloadBtn">Скачать клиент</button></a>
+   <a href="#features"><button class="secondary" data-i="learn">Узнать больше</button></a>
+  </div>
+  <p class="notice">SHADOW CLIENT • VERSION 0.4.0 • WINDOWS</p>
+ </div>
+</section>
 
 <section id="features">
-<h2>Возможности</h2>
-<p class="sub">Создан для индивидуального игрового опыта</p>
-<div class="grid">
-<div class="card"><h3>⚡ Производительность</h3><p>Продуманный интерфейс и удобные настройки клиента.</p></div>
-<div class="card"><h3>🎨 Персонализация</h3><p>Темы оформления, визуальные эффекты и косметика.</p></div>
-<div class="card"><h3>🛡 Shadow ID</h3><p>Единый аккаунт для будущих сервисов Shadow Client.</p></div>
-<div class="card"><h3>🌌 Уникальный стиль</h3><p>Тёмная эстетика, фиолетовый неон и красный символ Shadow.</p></div>
-</div>
+ <h2 class="section-title" data-i="featuresTitle">Возможности</h2>
+ <p class="section-desc" data-i="featuresDesc">Всё необходимое для нового игрового опыта.</p>
+ <div class="grid">
+  <div class="card"><div class="symbol">⚡</div><h3>Performance</h3><p data-i="f1">Продуманный интерфейс и внимание к производительности.</p></div>
+  <div class="card"><div class="symbol">🎨</div><h3>Customization</h3><p data-i="f2">Настраивай внешний вид под собственный стиль.</p></div>
+  <div class="card"><div class="symbol">🛡️</div><h3>Security</h3><p data-i="f3">Безопасность и прозрачность — важная часть проекта.</p></div>
+  <div class="card"><div class="symbol">🌌</div><h3>Shadow Universe</h3><p data-i="f4">Магазин, косметика и собственная экосистема.</p></div>
+ </div>
 </section>
 
 <section id="store">
-<h2>Shadow Store</h2>
-<p class="sub">Выбери свой стиль</p>
-<div class="grid">
-<div class="card"><h3>🌙 Shadow Monthly</h3><div class="price">59 ₽</div><p><span class="old">74 ₽</span> · Доступ на 30 дней</p></div>
-<div class="card"><h3>♾ Shadow Lifetime</h3><div class="price">119 ₽</div><p><span class="old">149 ₽</span> · Постоянный доступ</p></div>
-<div class="card"><h3>💎 Shadow Premium</h3><div class="price">199 ₽</div><p><span class="old">249 ₽</span> · Расширенный набор, темы и приоритетная поддержка</p></div>
-</div>
-<p class="sub" style="margin-top:25px">Магазин пока демонстрационный. Покупки и оплата не подключены.</p>
+ <h2 class="section-title">SHADOW STORE</h2>
+ <p class="section-desc" data-i="storeDesc">Выбирай стиль. Создавай собственную атмосферу.</p>
+ <div class="grid" id="products">
+  <div class="card product"><div class="symbol">🪽</div><h3>Shadow Wings</h3><p>Cosmetic item</p><div class="price">49 ₽</div><button class="secondary" onclick="addCart('Shadow Wings',49)" data-i="add">В корзину</button></div>
+  <div class="card product"><div class="symbol">✨</div><h3>Shadow Aura</h3><p>Cosmetic item</p><div class="price">39 ₽</div><button class="secondary" onclick="addCart('Shadow Aura',39)" data-i="add">В корзину</button></div>
+  <div class="card product"><div class="symbol">🔪</div><h3>Shadow Karambit</h3><p>Decorative cosmetic</p><div class="price">59 ₽</div><button class="secondary" onclick="addCart('Shadow Karambit',59)" data-i="add">В корзину</button></div>
+  <div class="card product"><div class="symbol">🌠</div><h3>Neon Particles</h3><p>Cosmetic effect</p><div class="price">29 ₽</div><button class="secondary" onclick="addCart('Neon Particles',29)" data-i="add">В корзину</button></div>
+ </div>
+ <div class="card" style="margin-top:20px;text-align:center">
+  <h3>🛒 <span data-i="cart">Корзина</span>: <span class="cart-count" id="cartCount">0</span></h3>
+  <p id="cartItems">Пока пусто</p><div class="price" id="cartTotal">0 ₽</div>
+  <button class="primary" onclick="checkout()" data-i="checkout">Перейти к оплате</button>
+  <p class="notice" data-i="paymentNote">Демонстрационная корзина. Реальная оплата пока не подключена.</p>
+ </div>
 </section>
 
-<section id="download">
-<h2>Скачать Shadow Client</h2>
-<div class="card" style="max-width:650px;margin:auto;text-align:center">
-<h3>🖥 Windows Edition</h3>
-<p>Версия для Windows находится в разработке. Установочный файл пока не опубликован.</p>
-<span class="tag">СКОРО</span>
-</div>
+<section id="pricing">
+ <h2 class="section-title" data-i="pricingTitle">Выбери свой Shadow</h2>
+ <p class="section-desc" data-i="pricingDesc">Доступ к возможностям Shadow Client.</p>
+ <div class="grid">
+  <div class="card"><h3>Monthly</h3><div class="price">59 ₽ <small>/ 30 дней</small></div><span class="old">74 ₽</span><p>30 days access</p><button class="secondary" onclick="demoBuy()">Выбрать</button></div>
+  <div class="card" style="border-color:#9b4dff"><div class="tag">POPULAR</div><h3>Lifetime</h3><div class="price">119 ₽</div><span class="old">149 ₽</span><p>Lifetime access</p><button class="primary" onclick="demoBuy()">Выбрать</button></div>
+  <div class="card"><h3>Premium</h3><div class="price">199 ₽</div><span class="old">249 ₽</span><p>Premium access</p><button class="secondary" onclick="demoBuy()">Выбрать</button></div>
+ </div>
+ <p class="notice" style="text-align:center" data-i="pricingNote">Цены показаны для ознакомления. Покупки и платежи пока не активны.</p>
 </section>
 
 <section id="account">
-<h2>Shadow ID</h2>
-<div class="card" style="max-width:650px;margin:auto;text-align:center">
-<h3>Твой единый игровой аккаунт</h3>
-<p>Регистрация, вход и управление лицензиями появятся после подключения защищённого сервера.</p>
-<span class="tag">В РАЗРАБОТКЕ</span>
-</div>
+ <h2 class="section-title">SHADOW ID</h2>
+ <p class="section-desc" data-i="accountDesc">Твой профиль в мире Shadow.</p>
+ <div class="card form-card">
+  <h3 data-i="loginTitle">Войти в аккаунт</h3>
+  <label>Email</label><input type="email" id="email" placeholder="name@example.com">
+  <label data-i="password">Пароль</label><input type="password" id="password" placeholder="••••••••">
+  <button class="primary" style="width:100%" onclick="demoLogin()" data-i="login">Войти</button>
+  <button class="secondary" style="width:100%;margin-top:10px" onclick="demoRegister()" data-i="register">Создать аккаунт</button>
+  <p class="promo-result" id="accountResult"></p>
+  <p class="notice" data-i="accountNote">Демонстрационный интерфейс. Не вводи настоящие пароли: серверная авторизация ещё не подключена.</p>
+ </div>
+</section>
+
+<section id="promo">
+ <h2 class="section-title" data-i="promoTitle">SHADOW PROMO</h2>
+ <p class="section-desc" data-i="promoDesc">Есть промокод? Проверь его здесь.</p>
+ <div class="card form-card">
+  <input id="promoInput" placeholder="ENTER PROMO CODE">
+  <button class="primary" style="width:100%" onclick="checkPromo()" data-i="activate">Активировать</button>
+  <p id="promoResult" class="promo-result"></p>
+  <p class="notice" data-i="promoNote">Демо-коды: SHADOW и WELCOME. Они показывают работу интерфейса и не дают реальную скидку.</p>
+ </div>
+</section>
+
+<section id="download">
+ <h2 class="section-title" data-i="downloadTitle">DOWNLOAD SHADOW</h2>
+ <p class="section-desc" data-i="downloadDesc">Shadow Client для Windows.</p>
+ <div class="card form-card" style="text-align:center">
+  <div class="symbol">💻</div><h3>Shadow Client 0.4.0</h3>
+  <p>Windows • Launcher</p>
+  <button class="primary" style="width:100%" onclick="alert(msg('notReady'))" data-i="downloadBtn">Скачать клиент</button>
+  <p class="notice" data-i="downloadNote">Установщик ещё не опубликован. Кнопка станет активной после выпуска проверенного файла.</p>
+ </div>
 </section>
 
 <section id="support">
-<h2>Поддержка</h2>
-<div class="card" style="max-width:650px;margin:auto;text-align:center">
-<h3>Нужна помощь?</h3>
-<p>Присоединяйся к нашему Discord-сообществу.</p>
-<a class="btn" href="https://discord.gg/Q3wGFNXf" target="_blank" rel="noopener">Открыть Discord</a>
-</div>
-</section>
-
-<section id="updates">
-<h2>История обновлений</h2>
-<div class="grid">
-<div class="card"><h3>0.1.0 — Visuals Foundation</h3><p>Основа визуального стиля.</p></div>
-<div class="card"><h3>0.2.0 — HUD</h3><p>Планирование игрового интерфейса.</p></div>
-<div class="card"><h3>0.3.0 — Interface</h3><p>Разработка интерфейса.</p></div>
-<div class="card"><h3>0.4.0 — Launcher</h3><p>Планирование лаунчера.</p></div>
-</div>
-</section>
-
-<section id="faq">
-<h2>FAQ</h2>
-<div class="card" style="max-width:750px;margin:auto">
-<h3>Когда выйдет лаунчер?</h3><p>Дата выхода пока не объявлена.</p>
-<h3>Можно ли купить подписку?</h3><p>Оплата пока не подключена.</p>
-<h3>Где получить помощь?</h3><p>В нашем Discord-сообществе.</p>
-</div>
+ <h2 class="section-title" data-i="supportTitle">SHADOW SUPPORT</h2>
+ <p class="section-desc" data-i="supportDesc">Нужна помощь? Мы на связи.</p>
+ <div class="actions"><a href="https://discord.gg/Q3wGFNXf" target="_blank" rel="noopener"><button class="primary">Join Discord</button></a></div>
 </section>
 </main>
 
 <footer>
-<div class="logo">SHADOW <span>CLIENT</span></div>
-<p>© 2026 Shadow Client. Все права защищены.</p>
-<p>Демонстрационная версия сайта. Аккаунты, платежи и загрузки пока не работают.</p>
-<a href="#updates">Обновления</a> · <a href="#faq">FAQ</a> · <a href="#support">Поддержка</a>
+ <div class="logo">SHADOW<span>CLIENT</span></div>
+ <p>© 2026 Shadow Client. All rights reserved.</p>
+ <p><a href="#support">Support</a> · <a href="#promo">Promo</a> · <a href="#download">Download</a></p>
+ <p data-i="footerNote">Неофициальный демонстрационный сайт проекта.</p>
 </footer>
+
+<script>
+const translations={
+ru:{features:"Возможности",store:"Магазин",pricing:"Тарифы",account:"Аккаунт",download:"Скачать",heroText:"Новый уровень игрового комфорта. Стиль, производительность и уникальная атмосфера в одном клиенте.",downloadBtn:"Скачать клиент",learn:"Узнать больше",featuresTitle:"Возможности",featuresDesc:"Всё необходимое для нового игрового опыта.",f1:"Продуманный интерфейс и внимание к производительности.",f2:"Настраивай внешний вид под собственный стиль.",f3:"Безопасность и прозрачность — важная часть проекта.",f4:"Магазин, косметика и собственная экосистема.",storeDesc:"Выбирай стиль. Создавай собственную атмосферу.",add:"В корзину",cart:"Корзина",checkout:"Перейти к оплате",paymentNote:"Демонстрационная корзина. Реальная оплата пока не подключена.",pricingTitle:"Выбери свой Shadow",pricingDesc:"Доступ к возможностям Shadow Client.",pricingNote:"Цены показаны для ознакомления. Покупки и платежи пока не активны.",accountDesc:"Твой профиль в мире Shadow.",loginTitle:"Войти в аккаунт",password:"Пароль",login:"Войти",register:"Создать аккаунт",accountNote:"Демонстрационный интерфейс. Не вводи настоящие пароли: серверная авторизация ещё не подключена.",promoTitle:"SHADOW PROMO",promoDesc:"Есть промокод? Проверь его здесь.",activate:"Активировать",promoNote:"Демо-коды: SHADOW и WELCOME. Они показывают работу интерфейса и не дают реальную скидку.",downloadTitle:"DOWNLOAD SHADOW",downloadDesc:"Shadow Client для Windows.",downloadNote:"Установщик ещё не опубликован. Кнопка станет активной после выпуска проверенного файла.",supportTitle:"SHADOW SUPPORT",supportDesc:"Нужна помощь? Мы на связи.",footerNote:"Неофициальный демонстрационный сайт проекта.",notReady:"Загрузочный файл пока не опубликован.",empty:"Пока пусто",added:"Добавлено в корзину!",loginDemo:"Это демонстрация. Регистрация и вход пока не работают.",promoBad:"Промокод не найден.",promoGood:"Демо-код распознан! Реальная скидка не применяется.",checkoutMsg:"Оплата пока не подключена."},
+uk:{features:"Можливості",store:"Магазин",pricing:"Тарифи",account:"Акаунт",download:"Завантажити",heroText:"Новий рівень ігрового комфорту. Стиль, продуктивність та унікальна атмосфера в одному клієнті.",downloadBtn:"Завантажити клієнт",learn:"Дізнатися більше",featuresTitle:"Можливості",featuresDesc:"Усе необхідне для нового ігрового досвіду.",f1:"Продуманий інтерфейс та увага до продуктивності.",f2:"Налаштовуй вигляд під власний стиль.",f3:"Безпека та прозорість — важлива частина проєкту.",f4:"Магазин, косметика та власна екосистема.",storeDesc:"Обирай стиль. Створюй власну атмосферу.",add:"До кошика",cart:"Кошик",checkout:"Перейти до оплати",paymentNote:"Демонстраційний кошик. Реальну оплату ще не підключено.",pricingTitle:"Обери свій Shadow",pricingDesc:"Доступ до можливостей Shadow Client.",pricingNote:"Ціни наведено для ознайомлення. Покупки поки не активні.",accountDesc:"Твій профіль у світі Shadow.",loginTitle:"Увійти в акаунт",password:"Пароль",login:"Увійти",register:"Створити акаунт",accountNote:"Демонстрація. Не вводь справжні паролі: авторизацію ще не підключено.",promoTitle:"SHADOW PROMO",promoDesc:"Маєш промокод? Перевір його тут.",activate:"Активувати",promoNote:"Демо-коди: SHADOW та WELCOME. Реальної знижки немає.",downloadTitle:"DOWNLOAD SHADOW",downloadDesc:"Shadow Client для Windows.",downloadNote:"Інсталятор ще не опубліковано.",supportTitle:"ПІДТРИМКА SHADOW",supportDesc:"Потрібна допомога? Ми на зв'язку.",footerNote:"Неофіційний демонстраційний сайт проєкту.",notReady:"Файл ще не опубліковано.",empty:"Поки порожньо",added:"Додано до кошика!",loginDemo:"Це демонстрація. Вхід і реєстрація поки не працюють.",promoBad:"Промокод не знайдено.",promoGood:"Демо-код розпізнано! Реальну знижку не застосовано.",checkoutMsg:"Оплату ще не підключено."},
+en:{features:"Features",store:"Store",pricing:"Pricing",account:"Account",download:"Download",heroText:"A new level of gaming comfort. Style, performance and a unique atmosphere in one client.",downloadBtn:"Download client",learn:"Learn more",featuresTitle:"Features",featuresDesc:"Everything you need for a new gaming experience.",f1:"Thoughtful interface and attention to performance.",f2:"Customize the look to match your style.",f3:"Security and transparency are important to this project.",f4:"Store, cosmetics and your own ecosystem.",storeDesc:"Choose your style. Create your atmosphere.",add:"Add to cart",cart:"Cart",checkout:"Proceed to checkout",paymentNote:"Demo cart. Real payments are not connected.",pricingTitle:"Choose your Shadow",pricingDesc:"Access to Shadow Client features.",pricingNote:"Prices are for display only. Purchases are not active.",accountDesc:"Your profile in the Shadow universe.",loginTitle:"Sign in",password:"Password",login:"Sign in",register:"Create account",accountNote:"Demo interface. Do not enter real passwords: server authentication is not connected.",promoTitle:"SHADOW PROMO",promoDesc:"Have a promo code? Check it here.",activate:"Activate",promoNote:"Demo codes: SHADOW and WELCOME. No real discount is applied.",downloadTitle:"DOWNLOAD SHADOW",downloadDesc:"Shadow Client for Windows.",downloadNote:"The installer has not been published yet.",supportTitle:"SHADOW SUPPORT",supportDesc:"Need help? We're here.",footerNote:"Unofficial project demo website.",notReady:"The download file is not published yet.",empty:"Your cart is empty",added:"Added to cart!",loginDemo:"Demo only. Login and registration are not available yet.",promoBad:"Promo code not found.",promoGood:"Demo code recognized! No real discount is applied.",checkoutMsg:"Payments are not connected yet."},
+es:{features:"Funciones",store:"Tienda",pricing:"Precios",account:"Cuenta",download:"Descargar",heroText:"Un nuevo nivel de comodidad para jugar. Estilo, rendimiento y una atmósfera única.",downloadBtn:"Descargar cliente",learn:"Más información",featuresTitle:"Funciones",featuresDesc:"Todo lo necesario para una nueva experiencia de juego.",f1:"Interfaz cuidada y atención al rendimiento.",f2:"Personaliza el aspecto a tu estilo.",f3:"La seguridad y la transparencia son importantes.",f4:"Tienda, cosméticos y ecosistema propio.",storeDesc:"Elige tu estilo. Crea tu ambiente.",add:"Añadir",cart:"Carrito",checkout:"Ir al pago",paymentNote:"Carrito de demostración. Los pagos no están conectados.",pricingTitle:"Elige tu Shadow",pricingDesc:"Acceso a las funciones de Shadow Client.",pricingNote:"Precios informativos. Las compras no están activas.",accountDesc:"Tu perfil en el universo Shadow.",loginTitle:"Iniciar sesión",password:"Contraseña",login:"Entrar",register:"Crear cuenta",accountNote:"Demostración. No introduzcas contraseñas reales: el servidor no está conectado.",promoTitle:"SHADOW PROMO",promoDesc:"¿Tienes un código? Compruébalo aquí.",activate:"Activar",promoNote:"Códigos demo: SHADOW y WELCOME. No hay descuentos reales.",downloadTitle:"DESCARGAR SHADOW",downloadDesc:"Shadow Client para Windows.",downloadNote:"El instalador aún no está publicado.",supportTitle:"SOPORTE SHADOW",supportDesc:"¿Necesitas ayuda? Estamos aquí.",footerNote:"Sitio de demostración no oficial.",notReady:"El archivo aún no está publicado.",empty:"Carrito vacío",added:"¡Añadido al carrito!",loginDemo:"Demostración. El acceso aún no funciona.",promoBad:"Código no encontrado.",promoGood:"Código demo reconocido. No se aplica descuento real.",checkoutMsg:"Los pagos aún no están conectados."},
+de:{features:"Funktionen",store:"Shop",pricing:"Preise",account:"Konto",download:"Download",heroText:"Ein neues Level an Gaming-Komfort. Stil, Leistung und eine einzigartige Atmosphäre.",downloadBtn:"Client herunterladen",learn:"Mehr erfahren",featuresTitle:"Funktionen",featuresDesc:"Alles für ein neues Spielerlebnis.",f1:"Durchdachte Oberfläche und Fokus auf Leistung.",f2:"Passe das Design deinem Stil an.",f3:"Sicherheit und Transparenz sind wichtig.",f4:"Shop, Kosmetik und eigenes Ökosystem.",storeDesc:"Wähle deinen Stil. Erschaffe deine Atmosphäre.",add:"In den Warenkorb",cart:"Warenkorb",checkout:"Zur Kasse",paymentNote:"Demo-Warenkorb. Zahlungen sind nicht verbunden.",pricingTitle:"Wähle deinen Shadow",pricingDesc:"Zugang zu Shadow-Client-Funktionen.",pricingNote:"Preise nur zur Ansicht. Käufe sind nicht aktiv.",accountDesc:"Dein Profil im Shadow-Universum.",loginTitle:"Anmelden",password:"Passwort",login:"Anmelden",register:"Konto erstellen",accountNote:"Demo. Gib keine echten Passwörter ein: Die Serveranmeldung ist nicht verbunden.",promoTitle:"SHADOW PROMO",promoDesc:"Hast du einen Code? Prüfe ihn hier.",activate:"Aktivieren",promoNote:"Demo-Codes: SHADOW und WELCOME. Kein echter Rabatt.",downloadTitle:"SHADOW DOWNLOAD",downloadDesc:"Shadow Client für Windows.",downloadNote:"Der Installer wurde noch nicht veröffentlicht.",supportTitle:"SHADOW SUPPORT",supportDesc:"Brauchst du Hilfe? Wir sind da.",footerNote:"Inoffizielle Projekt-Demoseite.",notReady:"Die Datei wurde noch nicht veröffentlicht.",empty:"Warenkorb ist leer",added:"Zum Warenkorb hinzugefügt!",loginDemo:"Demo. Anmeldung und Registrierung funktionieren noch nicht.",promoBad:"Code nicht gefunden.",promoGood:"Demo-Code erkannt! Kein echter Rabatt.",checkoutMsg:"Zahlungen sind noch nicht verbunden."}
+};
+let lang="ru",cart=[];
+function msg(k){return translations[lang][k]||translations.ru[k]||k}
+function setLanguage(l){lang=l;document.documentElement.lang=l;document.querySelectorAll("[data-i]").forEach(el=>{let k=el.dataset.i;if(translations[l][k])el.textContent=translations[l][k]});document.getElementById("cartItems").textContent=cart.length?cart.map(x=>x.name).join(", "):msg("empty")}
+document.getElementById("language").addEventListener("change",e=>setLanguage(e.target.value));
+function addCart(name,price){cart.push({name,price});document.getElementById("cartCount").textContent=cart.length;document.getElementById("cartItems").textContent=cart.map(x=>x.name).join(", ");document.getElementById("cartTotal").textContent=cart.reduce((a,b)=>a+b.price,0)+" ₽";alert(msg("added"))}
+function checkout(){alert(msg("checkoutMsg"))}
+function demoBuy(){alert(msg("checkoutMsg"))}
+function demoLogin(){document.getElementById("accountResult").textContent=msg("loginDemo")}
+function demoRegister(){document.getElementById("accountResult").textContent=msg("loginDemo")}
+function checkPromo(){let v=document.getElementById("promoInput").value.trim().toUpperCase();document.getElementById("promoResult").textContent=["SHADOW","WELCOME"].includes(v)?msg("promoGood"):msg("promoBad")}
+</script>
 </body>
 </html>
