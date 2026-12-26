@@ -136,7 +136,50 @@ footer a{color:#c99aff}
   cursor: pointer;
 }
 </style>
+<script>
+const avatarInput = document.getElementById('avatarUpload');
+const avatarBox = document.getElementById('profileAvatar');
 
+let shadowId = localStorage.getItem('shadowUniqueId');
+
+if (!shadowId) {
+  shadowId = 'SH-' + Math.random().toString(36).substring(2, 10).toUpperCase();
+  localStorage.setItem('shadowUniqueId', shadowId);
+}
+
+document.getElementById('shadowId').textContent = shadowId;
+
+const savedAvatar = localStorage.getItem('shadowAvatar');
+
+if (savedAvatar) {
+  avatarBox.innerHTML = '';
+  avatarBox.style.backgroundImage = `url(${savedAvatar})`;
+  avatarBox.style.backgroundSize = 'cover';
+  avatarBox.style.backgroundPosition = 'center';
+}
+
+avatarInput.addEventListener('change', function() {
+  const file = this.files[0];
+  if (!file) return;
+
+  if (!file.type.startsWith('image/')) {
+    alert('Выбери изображение!');
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(event) {
+    localStorage.setItem('shadowAvatar', event.target.result);
+    avatarBox.innerHTML = '';
+    avatarBox.style.backgroundImage = `url(${event.target.result})`;
+    avatarBox.style.backgroundSize = 'cover';
+    avatarBox.style.backgroundPosition = 'center';
+  };
+
+  reader.readAsDataURL(file);
+});
+</script>
 <script>
 function saveShadowProfile() {
   const input = document.getElementById('newProfileName');
