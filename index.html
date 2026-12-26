@@ -62,7 +62,13 @@ footer a{color:#c99aff}
   <div class="container">
     <h1>Мой профиль</h1>
     <div class="profile-card">
-      <div class="profile-avatar">S</div>
+      <div class="profile-avatar" id="profileAvatar">S</div>
+
+<label for="avatarUpload" class="avatar-button">
+  📷 Изменить аватар
+</label>
+
+<input type="file" id="avatarUpload" accept="image/*" style="display:none">
       <h2 id="profileName">Shadow User</h2>
       <p class="profile-id">SHADOW ID: <span id="shadowId">SH-2026-001</span></p>
       <div class="profile-status">FREE ACCOUNT</div>
@@ -135,7 +141,21 @@ footer a{color:#c99aff}
   color: white;
   cursor: pointer;
 }
-</style>
+.avatar-button {
+  display: inline-block;
+  margin: 15px auto;
+  padding: 12px 22px;
+  background: linear-gradient(135deg, #873cff, #bd35ff);
+  color: white;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 0 18px #873cff66;
+}
+
+.avatar-button:hover {
+  box-shadow: 0 0 28px #a855f7;
+}</style>
 <script>
 const avatarInput = document.getElementById('avatarUpload');
 const avatarBox = document.getElementById('profileAvatar');
