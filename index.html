@@ -354,5 +354,159 @@ function demoLogin(){document.getElementById("accountResult").textContent=msg("l
 function demoRegister(){document.getElementById("accountResult").textContent=msg("loginDemo")}
 function checkPromo(){let v=document.getElementById("promoInput").value.trim().toUpperCase();document.getElementById("promoResult").textContent=["SHADOW","WELCOME"].includes(v)?msg("promoGood"):msg("promoBad")}
 </script>
+
+<section id="shadowFrames" class="section">
+  <div class="container">
+    <h1>💜 Shadow Frames</h1>
+    <p>Выбирай рамку и украшай свой профиль!</p>
+    <div id="framesBalance">
+      Твоя коллекция: <span id="framesCount">0</span>/10
+    </div>
+    <div id="framesShop" class="frames-grid"></div>
+    <p id="framesMessage"></p>
+  </div>
+</section>
+
+<style>
+#shadowFrames {
+  padding: 60px 20px;
+  text-align: center;
+}
+.frames-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(145px,1fr));
+  gap: 16px;
+  max-width: 850px;
+  margin: 30px auto;
+}
+.frame-card {
+  background: #100b1b;
+  border: 1px solid #7136a8;
+  border-radius: 16px;
+  padding: 18px 10px;
+}
+.frame-preview {
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  margin: 5px auto 15px;
+  background: #24143c;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+}
+.frame-card button {
+  background: #873cff;
+  color: white;
+  border: 0;
+  border-radius: 9px;
+  padding: 10px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+.frame-card button:disabled {
+  opacity: .6;
+  cursor: default;
+}
+</style>
+
+<script>
+(function() {
+  const frames = [
+    {name:"Neon Purple",price:5,color:"#a855f7"},
+    {name:"Red Flame",price:7,color:"#ff3030"},
+    {name:"Cyber Blue",price:9,color:"#168cff"},
+    {name:"Thunder",price:12,color:"#8b5cf6"},
+    {name:"Toxic",price:15,color:"#39e75f"},
+    {name:"Golden King",price:19,color:"#ffd700"},
+    {name:"Demon",price:25,color:"#e11d48"},
+    {name:"Galaxy",price:29,color:"#c084fc"},
+    {name:"Dragon",price:35,color:"#ff8c32"},
+    {name:"Shadow Emperor",price:49,color:"#ff1744"}
+  ];
+
+  let owned = JSON.parse(localStorage.getItem("shadowOwnedFrames") || "[]");
+  let equipped = localStorage.getItem("shadowEquippedFrame") || "";
+
+  const shop = document.getElementById("framesShop");
+  const message = document.getElementById("framesMessage");
+
+  function render() {
+    shop.innerHTML = "";
+    document.getElementById("framesCount").textContent = owned.length;
+
+    frames.forEach(frame => {
+      const has = owned.includes(frame.name);
+      const active = equipped === frame.name;
+
+      const card = document.createElement("div");
+      card.className = "frame-card";
+
+      const preview = document.createElement("div");
+      preview.className = "frame-preview";
+      preview.textContent = "S";
+      preview.style.border = "5px solid " + frame.color;
+      preview.style.boxShadow = "0 0 16px " + frame.color;
+
+      const title = document.createElement("h3");
+      title.textContent = frame.name;
+
+      const price = document.createElement("p");
+      price.textContent = frame.price + " ₽";
+
+      const button = document.createElement("button");
+
+      if (active) {
+        button.textContent = "Установлена";
+        button.disabled = true;
+      } else if (has) {
+        button.textContent = "Установить";
+        button.onclick = () => equip(frame);
+      } else {
+        button.textContent = "Купить";
+        button.onclick = () => buy(frame);
+      }
+
+      card.append(preview,title,price,button);
+      shop.appendChild(card);
+    });
+  }
+
+  function buy(frame) {
+    if (owned.includes(frame.name)) return;
+    owned.push(frame.name);
+    localStorage.setItem("shadowOwnedFrames", JSON.stringify(owned));
+    message.textContent = "🎉 " + frame.name + " добавлена в твою коллекцию!";
+    render();
+  }
+
+  function equip(frame) {
+    equipped = frame.name;
+    localStorage.setItem("shadowEquippedFrame", equipped);
+
+    const avatar = document.getElementById("profileAvatar");
+    if (avatar) {
+      avatar.style.border = "5px solid " + frame.color;
+      avatar.style.boxShadow = "0 0 20px " + frame.color;
+      avatar.style.boxSizing = "border-box";
+    }
+
+    message.textContent = "💜 Рамка " + frame.name + " установлена!";
+    render();
+  }
+
+  const saved = frames.find(f => f.name === equipped);
+  if (saved) {
+    const avatar = document.getElementById("profileAvatar");
+    if (avatar) {
+      avatar.style.border = "5px solid " + saved.color;
+      avatar.style.boxShadow = "0 0 20px " + saved.color;
+      avatar.style.boxSizing = "border-box";
+    }
+  }
+
+  render();
+})();
+</script>
 </body>
 </html>
