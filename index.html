@@ -584,5 +584,169 @@ function activateShadowReward() {
   message.textContent = '❌ Неверный промокод!';
 }
 </script>
+
+<section id="shadowChat" class="section">
+  <div class="container">
+    <h1>💬 Shadow Chat</h1>
+    <p>Общайся с другими пользователями Shadow Client!</p>
+
+    <div id="shadowChatMessages"
+      style="height:380px;overflow-y:auto;background:#100b1b;border:1px solid #873cff;border-radius:15px;padding:12px;margin:20px 0">
+      Загрузка сообщений...
+    </div>
+
+    <input id="shadowChatName" maxlength="30"
+      placeholder="Твоё имя"
+      style="width:100%;padding:13px;margin-bottom:10px;border-radius:10px">
+
+    <textarea id="shadowChatInput" maxlength="500"
+      placeholder="Напиши сообщение..."
+      style="width:100%;padding:13px;border-radius:10px;min-height:75px"></textarea>
+
+    <button id="shadowChatSend"
+      style="width:100%;padding:14px;margin-top:10px;background:#873cff;color:white;border:0;border-radius:10px;font-weight:bold">
+      Отправить сообщение
+    </button>
+
+    <p id="shadowChatStatus"></p>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(async function () {
+  const PROJECT_URL = 'https://jqssvobwyfiszznusdoh.supabase.co';
+  const PUBLISHABLE_KEY = 'sb_publishable_fqm9SLfTj1qotDZBAKRxCw_3lryU5oa';
+
+  const db = window.supabase.createClient(
+    PROJECT_URL,
+    PUBLISHABLE_KEY
+  );
+
+  const messagesBox = document.getElementById('shadowChatMessages');
+  const nameInput = document.getElementById('shadowChatName');
+  const messageInput = document.getElementById('shadowChatInput');
+  const sendButton = document.getElementById('shadowChatSend');
+  const status = document.getElementById('shadowChatStatus');
+
+  const profileName = document.getElementById('profileName');
+  nameInput.value = profileName
+    ? profileName.textContent.trim()
+    : 'Гость';
+
+  function showMessage(item) {
+    const card = document.createElement('div');
+    card.style.cssText =
+      'display:flex;gap:10px;padding:10px;margin-bottom:10px;background:#1a1028;border-radius:12px;align-items:flex-start';
+
+    const avatar = document.createElement('div');
+    avatar.style.cssText =
+      'width:42px;height:42px;min-width:42px;border-radius:50%;background:#873cff;display:flex;align-items:center;justify-content:center;overflow:hidden;color:white;font-weight:bold';
+
+    const safeAvatar = item.avatar_url &&
+      /^(https?:\/\/|data:image\/(png|jpeg|webp|gif);base64,)/i.test(item.avatar_url);
+
+    if (safeAvatar) {
+      const img = document.createElement('img');
+      img.src = item.avatar_url;
+      img.alt = '';
+      img.style.cssText = 'width:100%;height:100%;object-fit:cover';
+      avatar.appendChild(img);
+    } else {
+      avatar.textContent = (item.display_name || 'Г').charAt(0).toUpperCase();
+    }
+
+    const content = document.createElement('div');
+    content.style.cssText = 'min-width:0;flex:1';
+
+    const name = document.createElement('strong');
+    name.textContent = item.display_name || 'Гость';
+    name.style.color = '#c084fc';
+
+    if (item.frame_name) {
+      const frame = document.createElement('span');
+      frame.textContent = ' · ' + item.frame_name;
+      frame.style.color = '#ff4d9d';
+      name.appendChild(frame);
+    }
+
+    const message = document.createElement('div');
+    message.textContent = item.message;
+    message.style.cssText = 'color:white;overflow-wrap:anywhere;margin-top:5px';
+
+    const time = document.createElement('small');
+    time.textContent = new Date(item.created_at).toLocaleTimeString();
+    time.style.color = '#999';
+
+    content.append(name, message, time);
+    card.append(avatar, content);
+    messagesBox.appendChild(card);
+  }
+
+  async function loadMessages() {
+    const { data, error } = await db
+      .from('shadow_messages')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .limit(100);
+
+    if (error) {
+      status.textContent = 'Ошибка загрузки: ' + error.message;
+      messagesBox.textContent = 'Не удалось загрузить сообщения.';
+      return;
+    }
+
+    messagesBox.replaceChildren();
+    data.reverse().forEach(showMessage);
+    messagesBox.scrollTop = messagesBox.scrollHeight;
+  }
+
+  sendButton.addEventListener('click', async function () {
+    const displayName = nameInput.value.trim().slice(0, 30) || 'Гость';
+    const message = messageInput.value.trim();
+
+    if (!message) {
+      status.textContent = 'Напиши сообщение!';
+      return;
+    }
+
+    sendButton.disabled = true;
+    status.textContent = 'Отправляем...';
+
+    const avatar = localStorage.getItem('shadowAvatar');
+    const frame = localStorage.getItem('shadowEquippedFrame');
+
+    const { error } = await db.from('shadow_messages').insert({
+      display_name: displayName,
+      message: message,
+      avatar_url: avatar || null,
+      frame_name: frame || null
+    });
+
+    sendButton.disabled = false;
+
+    if (error) {
+      status.textContent = 'Ошибка отправки: ' + error.message;
+      return;
+    }
+
+    messageInput.value = '';
+    status.textContent = 'Сообщение отправлено!';
+  });
+
+  await loadMessages();
+
+  db.channel('shadow-chat-live')
+    .on('postgres_changes', {
+      event: 'INSERT',
+      schema: 'public',
+      table: 'shadow_messages'
+    }, function (payload) {
+      showMessage(payload.new);
+      messagesBox.scrollTop = messagesBox.scrollHeight;
+    })
+    .subscribe();
+})();
+</script>
 </body>
 </html>
