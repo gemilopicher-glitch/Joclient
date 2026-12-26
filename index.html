@@ -58,7 +58,100 @@ footer a{color:#c99aff}
 @media(max-width:760px){header{padding:0 4%;height:68px}nav{gap:10px}nav a{display:none}.mobile-menu{display:block}section{padding:65px 5%}.hero{min-height:520px}h1{letter-spacing:-2px}}
 </style>
 </head>
-<body>
+<section id="profile" class="section">
+  <div class="container">
+    <h1>Мой профиль</h1>
+    <div class="profile-card">
+      <div class="profile-avatar">S</div>
+      <h2 id="profileName">Shadow User</h2>
+      <p class="profile-id">SHADOW ID: <span id="shadowId">SH-2026-001</span></p>
+      <div class="profile-status">FREE ACCOUNT</div>
+      <div class="profile-info">
+        <p>⭐ Подписка: <b>Free</b></p>
+        <p>🛒 Покупки: <b>0</b></p>
+        <p>🎟️ Промокоды: <b>0</b></p>
+      </div>
+      <input id="newProfileName" placeholder="Новое имя пользователя">
+      <button onclick="saveShadowProfile()">Сохранить имя</button>
+    </div>
+  </div>
+</section>
+
+<style>
+#profile {
+  padding: 70px 20px;
+  min-height: 70vh;
+}
+.profile-card {
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 35px;
+  text-align: center;
+  background: #100b1b;
+  border: 1px solid #873cff;
+  border-radius: 22px;
+  box-shadow: 0 0 30px #7020cc44;
+}
+.profile-avatar {
+  width: 90px;
+  height: 90px;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#a855f7,#4c00a8);
+  color: white;
+  font-size: 42px;
+  font-weight: bold;
+}
+.profile-id { color: #b99bff; font-size: 13px; }
+.profile-status {
+  display: inline-block;
+  margin: 15px;
+  padding: 9px 18px;
+  background: #32145a;
+  border-radius: 20px;
+  color: #c99cff;
+}
+.profile-info {
+  text-align: left;
+  line-height: 2;
+  margin: 20px 0;
+}
+#profile input {
+  width: 90%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #873cff;
+  border-radius: 10px;
+  background: #080510;
+  color: white;
+}
+#profile button {
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 10px;
+  background: #873cff;
+  color: white;
+  cursor: pointer;
+}
+</style>
+
+<script>
+function saveShadowProfile() {
+  const input = document.getElementById('newProfileName');
+  const name = input.value.trim();
+  if (!name) return alert('Введите имя!');
+  localStorage.setItem('shadowProfileName', name);
+  document.getElementById('profileName').textContent = name;
+  alert('Имя сохранено!');
+}
+
+const savedName = localStorage.getItem('shadowProfileName');
+if (savedName) {
+  document.getElementById('profileName').textContent = savedName;
+}
+</script><body>
 <header>
  <a class="logo" href="#home">SHADOW<span>CLIENT</span></a>
  <nav>
