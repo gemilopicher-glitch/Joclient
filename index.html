@@ -852,5 +852,83 @@ function activateShadowReward() {
     });
 })();
 </script>
-</body>
+<script>
+async function checkPromo() {
+  const input = document.getElementById("promoInput");
+  const result = document.getElementById("promoResult");
+  const code = input.value.trim().toUpperCase();
+
+  if (!code) {
+    result.textContent = "Введи промокод!";
+    return;
+  }
+
+  result.textContent = "Проверяем промокод...";
+
+  try {
+    const db = window.supabase.createClient(
+      "https://jqssvobwyfiszznusdoh.supabase.co",
+      "sb_publishable_fqm9SLfTj1qotDZBAKRxCw_3lryU5oa"
+    );
+
+    let visitorId = localStorage.getItem("shadowVisitorId");
+    if (!visitorId) {
+      visitorId = crypto.randomUUID();
+      localStorage.setItem("shadowVisitorId", visitorId);
+    }
+
+    const { data, error } = await db.rpc("redeem_shadow_promo", {
+      p_code: code,
+      p_visitor_id: visitorId
+    });
+
+    if (error) throw error;
+
+    if (!data.success) {
+      result.textContent = "❌ " + data.message;
+      return;
+    }
+
+    if (data.reward_type === "frame") {
+      let owned = JSON.parse(localStorage.getItem("shadowOwnedFrames") || "[]");
+
+      if (!owned.includes(data.reward_value)) {
+        owned.push(data.reward_value);
+      }
+
+      localStorage.setItem("shadowOwnedFrames", JSON.stringify(owned));
+      localStorage.setItem("shadowEquippedFrame", data.reward_value);
+
+      const colors = {
+        "Neon Purple": "#a855f7",
+        "Red Flame": "#ff3030",
+        "Cyber Blue": "#168cff",
+        "Thunder": "#8b5cf6",
+        "Toxic": "#39e75f",
+        "Golden King": "#ffd700",
+        "Demon": "#e11d48",
+        "Galaxy": "#c084fc",
+        "Dragon": "#ff8c32",
+        "Shadow Emperor": "#ff1744"
+      };
+
+      const color = colors[data.reward_value] || "#a855f7";
+      const avatar = document.getElementById("profileAvatar");
+
+      if (avatar) {
+        avatar.style.border = "5px solid " + color;
+        avatar.style.boxShadow = "0 0 22px " + color;
+      }
+
+      result.textContent = "🎉 Получена рамка: " + data.reward_value + "!";
+    } else {
+      result.textContent = "🎉 Промокод активирован!";
+    }
+
+    input.value = "";
+  } catch (error) {
+    result.textContent = "Ошибка: " + error.message;
+  }
+}
+</script></body>
 </html>
