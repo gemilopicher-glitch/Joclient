@@ -56,7 +56,7 @@ footer a{color:#c99aff}
 .cart-count{color:#d1a2ff}
 .mobile-menu{display:none}
 @media(max-width:760px){header{padding:0 4%;height:68px}nav{gap:10px}nav a{display:none}.mobile-menu{display:block}section{padding:65px 5%}.hero{min-height:520px}h1{letter-spacing:-2px}}
-</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></style>
 </head>
 <section id="profile" class="section">
   <div class="container">
@@ -322,7 +322,19 @@ const savedName = localStorage.getItem('shadowProfileName');
 if (savedName) {
   document.getElementById('profileName').textContent = savedName;
 }
-</script><body>
+</script>
+  <body>
+    <div id="authScreen" style="position:fixed;inset:0;z-index:99999;background:#090510;display:flex;align-items:center;justify-content:center;padding:20px;color:white">
+  <div style="width:100%;max-width:400px;background:#160d24;border:1px solid #873cff;border-radius:20px;padding:25px;text-align:center">
+    <h1 style="color:#b56cff">SHADOW CLIENT</h1>
+    <p>Войди или создай аккаунт</p>
+    <input id="authEmail" type="email" placeholder="Email" style="width:100%;padding:14px;margin:10px 0">
+    <input id="authPassword" type="password" placeholder="Пароль" style="width:100%;padding:14px;margin:10px 0">
+    <button onclick="shadowRegister()" style="width:100%;padding:14px;background:#873cff;color:white;border:0;border-radius:10px;margin-top:10px">Регистрация</button>
+    <button onclick="shadowLogin()" style="width:100%;padding:14px;background:#29143d;color:white;border:1px solid #873cff;border-radius:10px;margin-top:10px">Войти</button>
+    <p id="authMessage"></p>
+  </div>
+</div>
 <header class="shadow-header">
   <button class="menu-toggle" onclick="toggleShadowMenu()">☰</button>
 
@@ -964,6 +976,71 @@ function toggleShadowMenu() {
   document.getElementById('shadowSideMenu').classList.toggle('open');
   document.getElementById('shadowMenuOverlay').classList.toggle('open');
 }
+</script>
+    <script>
+const shadowAuthDb = window.supabase.createClient(
+  'https://jqssvobwyfiszznusdoh.supabase.co',
+  'sb_publishable_fqm9SLfTj1qotDZBAKRxCw_3lryU5oa'
+);
+
+async function shadowRegister() {
+  const email = document.getElementById('authEmail').value.trim();
+  const password = document.getElementById('authPassword').value;
+  const message = document.getElementById('authMessage');
+
+  if (!email || password.length < 6) {
+    message.textContent = 'Введи email и пароль минимум из 6 символов.';
+    return;
+  }
+
+  message.textContent = 'Создаём аккаунт...';
+
+  const { data, error } = await shadowAuthDb.auth.signUp({
+    email,
+    password
+  });
+
+  if (error) {
+    message.textContent = 'Ошибка: ' + error.message;
+    return;
+  }
+
+  if (data.session) {
+    document.getElementById('authScreen').style.display = 'none';
+  } else {
+    message.textContent = 'Аккаунт создан. Теперь попробуй войти.';
+  }
+}
+
+async function shadowLogin() {
+  const email = document.getElementById('authEmail').value.trim();
+  const password = document.getElementById('authPassword').value;
+  const message = document.getElementById('authMessage');
+
+  message.textContent = 'Входим...';
+
+  const { data, error } = await shadowAuthDb.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    message.textContent = 'Ошибка: ' + error.message;
+    return;
+  }
+
+  document.getElementById('authScreen').style.display = 'none';
+}
+
+async function checkShadowSession() {
+  const { data } = await shadowAuthDb.auth.getSession();
+
+  if (data.session) {
+    document.getElementById('authScreen').style.display = 'none';
+  }
+}
+
+checkShadowSession();
 </script>
 </body>
 </html>
