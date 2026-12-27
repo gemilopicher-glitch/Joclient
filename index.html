@@ -1042,5 +1042,34 @@ async function checkShadowSession() {
 
 checkShadowSession();
 </script>
+  <script>
+function openShadowPage(pageId) {
+  document.querySelectorAll('main section').forEach(section => {
+    section.style.display = 'none';
+  });
+
+  const page = document.getElementById(pageId);
+
+  if (page) {
+    page.style.display = 'block';
+    window.scrollTo(0, 0);
+  }
+}
+
+function showShadowHome() {
+  openShadowPage('home');
+}
+
+function updateShadowClock() {
+  const clock = document.getElementById('shadowClock');
+  if (clock) {
+    clock.textContent = new Date().toLocaleString('ru-RU');
+  }
+}
+
+setInterval(updateShadowClock, 1000);
+updateShadowClock();
+    openShadowPage('home');
+</script>  
 </body>
 </html>
