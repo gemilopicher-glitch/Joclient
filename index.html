@@ -155,7 +155,115 @@ footer a{color:#c99aff}
 
 .avatar-button:hover {
   box-shadow: 0 0 28px #a855f7;
-}</style>
+.shadow-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:15px 20px;
+  background:#090510;
+  border-bottom:1px solid #873cff55;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+.menu-toggle {
+  background:#211033;
+  color:#c084fc;
+  border:1px solid #873cff;
+  border-radius:10px;
+  padding:10px 15px;
+  font-size:22px;
+  cursor:pointer;
+}
+
+.header-right select {
+  background:#160c24;
+  color:white;
+  border:1px solid #873cff;
+  padding:9px;
+  border-radius:8px;
+}
+
+#shadowSideMenu {
+  position:fixed;
+  top:0;
+  left:-310px;
+  width:280px;
+  height:100%;
+  overflow-y:auto;
+  background:#10091b;
+  border-right:1px solid #873cff;
+  z-index:3000;
+  padding:25px 18px;
+  box-sizing:border-box;
+  transition:left .3s ease;
+}
+
+#shadowSideMenu.open {
+  left:0;
+}
+
+#shadowMenuOverlay {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#000b;
+  z-index:2999;
+}
+
+#shadowMenuOverlay.open {
+  display:block;
+}
+
+.side-profile {
+  text-align:center;
+  padding:20px 5px;
+  border-bottom:1px solid #873cff55;
+}
+
+.side-profile h3 {
+  color:#c084fc;
+}
+
+.side-profile p {
+  color:#aaa;
+  font-size:13px;
+}
+
+.side-all {
+  width:100%;
+  padding:13px;
+  margin:20px 0;
+  color:white;
+  background:linear-gradient(135deg,#7025bd,#a855f7);
+  border:0;
+  border-radius:10px;
+  font-weight:bold;
+}
+
+.side-title {
+  color:#a855f7;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:2px;
+  margin-top:22px;
+}
+
+#shadowSideMenu > a {
+  display:block;
+  padding:12px;
+  margin:5px 0;
+  color:#eee;
+  text-decoration:none;
+  border-radius:9px;
+  background:#ffffff08;
+}
+
+#shadowSideMenu > a:hover {
+  background:#873cff33;
+  color:#c084fc;
+}}</style>
 <script>
 const avatarInput = document.getElementById('avatarUpload');
 const avatarBox = document.getElementById('profileAvatar');
@@ -215,20 +323,52 @@ if (savedName) {
   document.getElementById('profileName').textContent = savedName;
 }
 </script><body>
-<header>
- <a class="logo" href="#home">SHADOW<span>CLIENT</span></a>
- <nav>
-  <a href="#features" data-i="features">Возможности</a>
-  <a href="#store" data-i="store">Магазин</a>
-  <a href="#pricing" data-i="pricing">Тарифы</a>
-  <a href="#account" data-i="account">Аккаунт</a>
-  <a href="#download" data-i="download">Скачать</a>
-  <select id="language" aria-label="Language">
-   <option value="ru">RU</option><option value="uk">UK</option>
-   <option value="en">EN</option><option value="es">ES</option><option value="de">DE</option>
-  </select>
- </nav>
+<header class="shadow-header">
+  <button class="menu-toggle" onclick="toggleShadowMenu()">☰</button>
+
+  <a class="logo" href="#home">
+    SHADOW<span>CLIENT</span>
+  </a>
+
+  <div class="header-right">
+    <select id="language" aria-label="Language">
+      <option value="ru">RU</option>
+      <option value="uk">UK</option>
+      <option value="en">EN</option>
+      <option value="es">ES</option>
+      <option value="de">DE</option>
+    </select>
+  </div>
 </header>
+
+<div id="shadowMenuOverlay" onclick="toggleShadowMenu()"></div>
+
+<aside id="shadowSideMenu">
+  <div class="side-profile">
+    <div class="profile-avatar">S</div>
+    <h3>SHADOW CLIENT</h3>
+    <p>Твой игровой профиль</p>
+  </div>
+
+  <button class="side-all" onclick="toggleShadowMenu()">✦ Все разделы</button>
+
+  <p class="side-title">ОСНОВНОЕ</p>
+  <a href="#home" onclick="toggleShadowMenu()">⌂ Главная</a>
+  <a href="#profile" onclick="toggleShadowMenu()">👤 Профиль</a>
+  <a href="#features" onclick="toggleShadowMenu()">❄ Возможности</a>
+  <a href="#pricing" onclick="toggleShadowMenu()">💎 Подписки</a>
+  <a href="#store" onclick="toggleShadowMenu()">🛒 Shadow Store</a>
+  <a href="#account" onclick="toggleShadowMenu()">🔑 Аккаунт</a>
+
+  <p class="side-title">СЕРВИСЫ</p>
+  <a href="#promo" onclick="toggleShadowMenu()">🎟 Промокоды</a>
+  <a href="#shadowChat" onclick="toggleShadowMenu()">💬 Shadow Chat</a>
+  <a href="#download" onclick="toggleShadowMenu()">⬇ Скачать</a>
+
+  <p class="side-title">ПОДДЕРЖКА</p>
+  <a href="https://discord.gg/Q3wGFNXf">Discord</a>
+  <a href="#shadowAdmin" onclick="toggleShadowMenu()">👑 Shadow Admin</a>
+</aside>
 
 <main>
 <section class="hero" id="home">
@@ -817,6 +957,12 @@ async function shadowAdminLogout() {
   await db.auth.signOut();
   document.getElementById('adminPanel').style.display = 'none';
   document.getElementById('adminMessage').textContent = 'Вы вышли из аккаунта.';
+}
+</script>
+<script>
+function toggleShadowMenu() {
+  document.getElementById('shadowSideMenu').classList.toggle('open');
+  document.getElementById('shadowMenuOverlay').classList.toggle('open');
 }
 </script>
 </body>
