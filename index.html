@@ -754,5 +754,70 @@ async function checkPromo() {
     result.textContent = "Ошибка: " + error.message;
   }
 }
-</script></body>
+</script><section id="shadowAdmin" style="padding:40px 15px;background:#080510;color:white;text-align:center">
+  <div style="max-width:420px;margin:auto;background:#140d20;padding:25px;border:1px solid #873cff;border-radius:18px">
+    <h2 style="color:#a855f7">👑 SHADOW ADMIN</h2>
+    <p>Вход в панель администратора</p>
+
+    <input id="adminEmail" type="email" placeholder="Email"
+      style="width:100%;padding:13px;margin:8px 0;border-radius:9px">
+
+    <input id="adminPassword" type="password" placeholder="Пароль"
+      style="width:100%;padding:13px;margin:8px 0;border-radius:9px">
+
+    <button onclick="shadowAdminLogin()"
+      style="width:100%;padding:13px;background:#873cff;color:white;border:0;border-radius:9px">
+      Войти
+    </button>
+
+    <p id="adminMessage"></p>
+    <div id="adminPanel" style="display:none">
+      <h3>Добро пожаловать, Администратор!</h3>
+      <p>Доступ подтверждён.</p>
+      <button onclick="shadowAdminLogout()">Выйти</button>
+    </div>
+  </div>
+</section>
+
+<script>
+async function shadowAdminLogin() {
+  const message = document.getElementById('adminMessage');
+  message.textContent = 'Проверяем доступ...';
+
+  try {
+    const db = window.supabase.createClient(
+      'https://jqssvobwyfiszznusdoh.supabase.co',
+      'sb_publishable_fqm9SLfTj1qotDZBAKRxCw_3lryU5oa'
+    );
+
+    const { data, error } = await db.auth.signInWithPassword({
+      email: document.getElementById('adminEmail').value.trim(),
+      password: document.getElementById('adminPassword').value
+    });
+
+    if (error) throw error;
+
+    if (data.user.app_metadata.role !== 'admin') {
+      await db.auth.signOut();
+      throw new Error('У аккаунта нет прав администратора');
+    }
+
+    document.getElementById('adminPanel').style.display = 'block';
+    message.textContent = '✅ Доступ разрешён!';
+  } catch (error) {
+    message.textContent = '❌ ' + error.message;
+  }
+}
+
+async function shadowAdminLogout() {
+  const db = window.supabase.createClient(
+    'https://jqssvobwyfiszznusdoh.supabase.co',
+    'sb_publishable_fqm9SLfTj1qotDZBAKRxCw_3lryU5oa'
+  );
+  await db.auth.signOut();
+  document.getElementById('adminPanel').style.display = 'none';
+  document.getElementById('adminMessage').textContent = 'Вы вышли из аккаунта.';
+}
+</script>
+</body>
 </html>
